@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TA তথ্য সংগ্রহ — Remedial Support Pilot 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #1a5276;
+    --primary-light: #2980b9;
+    --accent: #e67e22;
+    --success: #27ae60;
+    --danger: #c0392b;
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --border: #ccd6e0;
+    --text: #2c3e50;
+    --muted: #7f8c8d;
+    --required: #e74c3c;
+  }
+
+  body {
+    font-family: 'Noto Sans Bengali', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  header {
+    background: var(--primary);
+    color: white;
+    padding: 20px 24px;
+    text-align: center;
+    border-bottom: 4px solid var(--accent);
+  }
+
+  header h1 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+
+  header p {
+    font-size: 0.85rem;
+    opacity: 0.85;
+  }
+
+  .progress-bar-wrap {
+    background: #d6e4f0;
+    height: 6px;
+  }
+
+  .progress-bar {
+    background: var(--accent);
+    height: 6px;
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  .step-indicators {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 16px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .step-dot {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .step-dot .dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #dde2e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+    transition: all 0.3s;
+    border: 2px solid #dde2e8;
+  }
+
+  .step-dot.active .dot {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+  }
+
+  .step-dot.done .dot {
+    background: var(--success);
+    border-color: var(--success);
+    color: white;
+  }
+
+  .step-dot.active { color: var(--primary); }
+  .step-dot.done { color: var(--success); }
+
+  .container {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  .section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    background: var(--primary);
+    color: white;
+    padding: 14px 18px;
+    border-radius: 10px 10px 0 0;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-header .icon {
+    width: 34px;
+    height: 34px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .section-header h2 {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .section-header p {
+    font-size: 0.78rem;
+    opacity: 0.8;
+    margin-top: 2px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 20px 18px;
+  }
+
+  .field {
+    margin-bottom: 18px;
+  }
+
+  .field:last-child { margin-bottom: 0; }
+
+  label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 7px;
+    color: var(--text);
+  }
+
+  label .req {
+    color: var(--required);
+    margin-left: 3px;
+  }
+
+  label .hint {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="number"],
+  select {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-family: 'Noto Sans Bengali', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(41,128,185,0.12);
+  }
+
+  input.error, select.error {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 3px rgba(192,57,43,0.1);
+  }
+
+  .error-msg {
+    display: none;
+    font-size: 0.78rem;
+    color: var(--danger);
+    margin-top: 5px;
+  }
+
+  .error-msg.show { display: block; }
+
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237f8c8d' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 36px;
+  }
+
+  .radio-group, .checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .radio-option, .checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+  }
+
+  .radio-option:hover, .checkbox-option:hover {
+    border-color: var(--primary-light);
+    background: #f0f7fd;
+  }
+
+  .radio-option input, .checkbox-option input {
+    width: auto;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px dashed var(--border);
+    margin: 20px 0;
+  }
+
+  .subsection-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: #eaf4fb;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    border-left: 3px solid var(--primary);
+  }
+
+  .auto-calc {
+    background: #f8f9fa;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 10px 13px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    font-style: italic;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .auto-calc::before {
+    content: "⟳";
+    font-style: normal;
+    color: var(--primary);
+  }
+
+  .student-repeat {
+    margin-top: 16px;
+  }
+
+  .student-entry {
+    background: #f8fafe;
+    border: 1px solid #c8d8ec;
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  .student-entry-header {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .btn-remove {
+    background: #fdeaea;
+    border: 1px solid #f1b9b9;
+    color: var(--danger);
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    font-family: 'Noto Sans Bengali', sans-serif;
+  }
+
+  .btn-add {
+    background: #eaf6ee;
+    border: 1.5px dashed var(--success);
+    color: var(--success);
+    padding: 10px;
+    border-radius: 8px;
+    width: 100%;
+    font-size: 0.9rem;
+    cursor: pointer;
+    font-family: 'Noto Sans Bengali', sans-serif;
+    font-weight: 600;
+    transition: background 0.2s;
+    margin-top: 4px;
+  }
+
+  .btn-add:hover { background: #d5f0dc; }
+
+  .nav-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    padding-bottom: 20px;
+  }
+
+  .btn-back {
+    flex: 1;
+    padding: 13px;
+    border: 2px solid var(--border);
+    background: white;
+    color: var(--text);
+    border-radius: 8px;
+    font-family: 'Noto Sans Bengali', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-next {
+    flex: 2;
+    padding: 13px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Noto Sans Bengali', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-back:hover { border-color: var(--primary); color: var(--primary); }
+  .btn-next:hover { background: #1a4a6e; }
+
+  .btn-submit {
+    flex: 2;
+    padding: 14px;
+    background: var(--success);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Noto Sans Bengali', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .btn-submit:hover { background: #1e8449; }
+
+  /* Review section */
+  .review-group {
+    margin-bottom: 18px;
+  }
+
+  .review-group-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--primary);
+  }
+
+  .review-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f2f4;
+    gap: 12px;
+  }
+
+  .review-row:last-child { border-bottom: none; }
+
+  .review-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    flex: 1;
+  }
+
+  .review-value {
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: right;
+    flex: 1.5;
+  }
+
+  /* Success screen */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 50px 20px;
+  }
+
+  .success-screen.show { display: block; }
+
+  .success-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--success);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    margin: 0 auto 20px;
+    color: white;
+  }
+
+  .success-screen h2 {
+    font-size: 1.4rem;
+    color: var(--success);
+    margin-bottom: 10px;
+  }
+
+  .success-screen p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+
+  .btn-new {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 8px;
+    font-family: 'Noto Sans Bengali', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .form-wrapper { display: block; }
+
+  .info-banner {
+    background: #fff8e7;
+    border: 1px solid #f0c04a;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 0.82rem;
+    color: #7a5c00;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .info-banner strong { color: #5a4200; }
+
+  /* Netlify form hidden */
+  form[name="ta-remedial"] { display: none; }
+
+  @media (max-width: 420px) {
+    header h1 { font-size: 1.1rem; }
+    .step-dot span { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>TA তথ্য সংগ্রহ</h1>
+  <p>Remedial Support Pilot 2026 — AVAS | ভোলা সদর উপজেলা</p>
+</header>
+
+<div class="progress-bar-wrap">
+  <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="step-indicators">
+  <div class="step-dot active" id="dot1"><div class="dot">১</div><span>FF তথ্য</span></div>
+  <div class="step-dot" id="dot2"><div class="dot">২</div><span>বিদ্যালয়</span></div>
+  <div class="step-dot" id="dot3"><div class="dot">৩</div><span>শিশু</span></div>
+  <div class="step-dot" id="dot4"><div class="dot">৪</div><span>সাক্ষরতা TA</span></div>
+  <div class="step-dot" id="dot5"><div class="dot">৫</div><span>গণিত TA</span></div>
+  <div class="step-dot" id="dot6"><div class="dot">৬</div><span>রিভিউ</span></div>
+</div>
+
+
+
+<div class="container">
+  <div class="form-wrapper" id="formWrapper">
+
+    <!-- SECTION 1: FF Info -->
+    <div class="section active" id="sec1">
+      <div class="section-header">
+        <div class="icon">👤</div>
+        <div>
+          <h2>তথ্য প্রদানকারী (Field Facilitator)</h2>
+          <p>এই অংশে FF-এর তথ্য দিন</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="field">
+          <label>FF-এর নাম <span class="req">*</span></label>
+          <select id="ff_name">
+            <option value="">— নির্বাচন করুন —</option>
+            <option value="আমিরন">আমিরন</option>
+            <option value="আরিফুল ইসলাম">আরিফুল ইসলাম</option>
+            <option value="নাসিমা বেগম">নাসিমা বেগম</option>
+            <option value="ফাতেমা">ফাতেমা</option>
+            <option value="মঞ্জু রানী">মঞ্জু রানী</option>
+            <option value="মারজান">মারজান</option>
+            <option value="মারজান আক্তার">মারজান আক্তার</option>
+            <option value="মাহফুজ">মাহফুজ</option>
+            <option value="মিনজু বেগম">মিনজু বেগম</option>
+            <option value="মেহেরুন">মেহেরুন</option>
+            <option value="মো. আবু কালাম">মো. আবু কালাম</option>
+            <option value="মো. মিরাজ হোসেন">মো. মিরাজ হোসেন</option>
+            <option value="রাবেয়া বেগম">রাবেয়া বেগম</option>
+            <option value="রিমা আক্তার">রিমা আক্তার</option>
+            <option value="রিয়া">রিয়া</option>
+            <option value="শিরিনা আক্তার">শিরিনা আক্তার</option>
+            <option value="সাহানা আক্তার হিমু">সাহানা আক্তার হিমু</option>
+            <option value="হাজেরা বেগম">হাজেরা বেগম</option>
+          </select>
+          <div class="error-msg" id="err_ff_name">FF-এর নাম নির্বাচন করুন।</div>
+        </div>
+
+        <div class="field">
+          <label>ইউনিয়ন <span class="hint">স্বয়ংক্রিয়ভাবে পূরণ হবে</span></label>
+          <input type="text" id="ff_union" readonly style="background:#f8f9fa; color:var(--muted);" placeholder="FF নির্বাচনের পর স্বয়ংক্রিয়">
+        </div>
+
+        <div class="field">
+          <label>এন্ট্রির তারিখ <span class="req">*</span></label>
+          <input type="date" id="entry_date">
+          <div class="error-msg" id="err_entry_date">তারিখ দিন।</div>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-next" onclick="nextStep(1)">পরবর্তী →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 2: School Info -->
+    <div class="section" id="sec2">
+      <div class="section-header">
+        <div class="icon">🏫</div>
+        <div>
+          <h2>বিদ্যালয়ের তথ্য</h2>
+          <p>বিদ্যালয় সম্পর্কিত সব তথ্য সঠিকভাবে দিন</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="field">
+          <label>বিদ্যালয়ের নাম <span class="req">*</span></label>
+          <select id="school_name" onchange="onSchoolChange()">
+            <option value="">— নির্বাচন করুন —</option>
+            <optgroup label="প্রাথমিক বিদ্যালয়">
+              <option value="৩ নং উত্তর রামদাসপুর সরকারি প্রাথমিক বিদ্যালয়" data-type="primary">৩ নং উত্তর রামদাসপুর সরকারি প্রাথমিক বিদ্যালয়</option>
+              <option value="দাইয়া সরকারি প্রাথমিক বিদ্যালয়" data-type="primary">দাইয়া সরকারি প্রাথমিক বিদ্যালয়</option>
+              <option value="১৭৫ পাঙ্গাসিয়া আমিনবাজার সরকারি প্রাথমিক বিদ্যালয়" data-type="primary">১৭৫ পাঙ্গাসিয়া আমিনবাজার সরকারি প্রাথমিক বিদ্যালয়</option>
+              <option value="১১০ নং দ. চরপাতা মাকসুদুর রহমান সরকারি প্রাথমিক বিদ্যালয়" data-type="primary">১১০ নং দ. চরপাতা মাকসুদুর রহমান সরকারি প্রাথমিক বিদ্যালয়</option>
+              <option value="১০৮ নং দক্ষিণ চরকালী শেরেবাংলা সরকারি প্রাথমিক বিদ্যালয়" data-type="primary">১০৮ নং দক্ষিণ চরকালী শেরেবাংলা সরকারি প্রাথমিক বিদ্যালয়</option>
+              <option value="৬৩ নং চর ভেদুরিয়া-২ সরকারি প্রাথমিক বিদ্যালয়" data-type="primary">৬৩ নং চর ভেদুরিয়া-২ সরকারি প্রাথমিক বিদ্যালয়</option>
+              <option value="১৯৫ নং গঙ্গাকীর্তি সরকারি প্রাথমিক বিদ্যালয়" data-type="primary">১৯৫ নং গঙ্গাকীর্তি সরকারি প্রাথমিক বিদ্যালয়</option>
+              <option value="৪৩ নং তুলাতুলি খন্দকার বাড়ি সরকারি প্রাথমিক বিদ্যালয়" data-type="primary">৪৩ নং তুলাতুলি খন্দকার বাড়ি সরকারি প্রাথমিক বিদ্যালয়</option>
+              <option value="৬৮ নং দক্ষিণ চক্রপাদ সরকারি প্রাথমিক বিদ্যালয়" data-type="primary">৬৮ নং দক্ষিণ চক্রপাদ সরকারি প্রাথমিক বিদ্যালয়</option>
+              <option value="১৫০ নং দ. চরগাজী সরকারি প্রাথমিক বিদ্যালয়" data-type="primary">১৫০ নং দ. চরগাজী সরকারি প্রাথমিক বিদ্যালয়</option>
+              <option value="১১৯ নং দ.-প. শিবপুর শরীফ সরদার বাড়ি সরকারি প্রাথমিক বিদ্যালয়" data-type="primary">১১৯ নং দ.-প. শিবপুর শরীফ সরদার বাড়ি সরকারি প্রাথমিক বিদ্যালয়</option>
+              <option value="৫০ নং কালিকীর্তি সরকারি প্রাথমিক বিদ্যালয়" data-type="primary">৫০ নং কালিকীর্তি সরকারি প্রাথমিক বিদ্যালয়</option>
+              <option value="১৩৫ নং পশ্চিম মুরাদ সরকারি প্রাথমিক বিদ্যালয়" data-type="primary">১৩৫ নং পশ্চিম মুরাদ সরকারি প্রাথমিক বিদ্যালয়</option>
+              <option value="১২ নং গুপ্তমুন্সি সরকারি প্রাথমিক বিদ্যালয়" data-type="primary">১২ নং গুপ্তমুন্সি সরকারি প্রাথমিক বিদ্যালয়</option>
+            </optgroup>
+            <optgroup label="মাধ্যমিক বিদ্যালয়">
+              <option value="শান্তির হাট ইসলামিয়া মাধ্যমিক বিদ্যালয়" data-type="secondary">শান্তির হাট ইসলামিয়া মাধ্যমিক বিদ্যালয়</option>
+              <option value="রাজাপুর মাধ্যমিক বিদ্যালয়" data-type="secondary">রাজাপুর মাধ্যমিক বিদ্যালয়</option>
+              <option value="ওবায়দুল হক বাবুল মাধ্যমিক বিদ্যালয়" data-type="secondary">ওবায়দুল হক বাবুল মাধ্যমিক বিদ্যালয়</option>
+              <option value="প. চরপাতা মাধ্যমিক বিদ্যালয়" data-type="secondary">প. চরপাতা মাধ্যমিক বিদ্যালয়</option>
+              <option value="চর জংলা মাধ্যমিক বিদ্যালয়" data-type="secondary">চর জংলা মাধ্যমিক বিদ্যালয়</option>
+              <option value="উত্তর ভেদুরিয়া মাধ্যমিক বিদ্যালয়" data-type="secondary">উত্তর ভেদুরিয়া মাধ্যমিক বিদ্যালয়</option>
+              <option value="ব্যাংকের হাট কো-অপারেটিভ হাই স্কুল" data-type="secondary">ব্যাংকের হাট কো-অপারেটিভ হাই স্কুল</option>
+              <option value="ভেদুরিয়া সমবায় বালিকা মাধ্যমিক বিদ্যালয়" data-type="secondary">ভেদুরিয়া সমবায় বালিকা মাধ্যমিক বিদ্যালয়</option>
+              <option value="ইলিয়াস মিয়া মাধ্যমিক বিদ্যালয়" data-type="secondary">ইলিয়াস মিয়া মাধ্যমিক বিদ্যালয়</option>
+              <option value="গুলি মাধ্যমিক বিদ্যালয়" data-type="secondary">গুলি মাধ্যমিক বিদ্যালয়</option>
+              <option value="খালেদা খানম বালিকা মাধ্যমিক বিদ্যালয়" data-type="secondary">খালেদা খানম বালিকা মাধ্যমিক বিদ্যালয়</option>
+              <option value="চক্রপাদ কো-অপারেটিভ মাধ্যমিক বিদ্যালয়" data-type="secondary">চক্রপাদ কো-অপারেটিভ মাধ্যমিক বিদ্যালয়</option>
+              <option value="রতনপুর মাধ্যমিক বিদ্যালয়" data-type="secondary">রতনপুর মাধ্যমিক বিদ্যালয়</option>
+              <option value="ইলিশা কাউন্সিল মাধ্যমিক বিদ্যালয়" data-type="secondary">ইলিশা কাউন্সিল মাধ্যমিক বিদ্যালয়</option>
+              <option value="গাজীপুর মাধ্যমিক বিদ্যালয়" data-type="secondary">গাজীপুর মাধ্যমিক বিদ্যালয়</option>
+              <option value="চর ইলিশা আদর্শ মাধ্যমিক বিদ্যালয়" data-type="secondary">চর ইলিশা আদর্শ মাধ্যমিক বিদ্যালয়</option>
+            </optgroup>
+            <optgroup label="মাদ্রাসা">
+              <option value="দক্ষিণ চরপাতা ইসলামিয়া দাখিল মাদ্রাসা" data-type="madrasa">দক্ষিণ চরপাতা ইসলামিয়া দাখিল মাদ্রাসা</option>
+              <option value="নাসির মাঝি দাখিল মাদ্রাসা" data-type="madrasa">নাসির মাঝি দাখিল মাদ্রাসা</option>
+              <option value="দক্ষিণ ভেলুমিয়া দাখিল মাদ্রাসা" data-type="madrasa">দক্ষিণ ভেলুমিয়া দাখিল মাদ্রাসা</option>
+              <option value="উত্তর রতনপুর দাখিল মাদ্রাসা" data-type="madrasa">উত্তর রতনপুর দাখিল মাদ্রাসা</option>
+              <option value="বাঘার হাওলা নেচারিয়া দাখিল মাদ্রাসা" data-type="madrasa">বাঘার হাওলা নেচারিয়া দাখিল মাদ্রাসা</option>
+            </optgroup>
+            <option value="অন্যান্য">অন্যান্য (তালিকায় নেই)</option>
+          </select>
+          <div class="error-msg" id="err_school_name">বিদ্যালয়ের নাম নির্বাচন করুন।</div>
+        </div>
+
+        <div class="field" id="school_custom_wrap" style="display:none">
+          <label>অন্য বিদ্যালয়ের নাম</label>
+          <input type="text" id="school_custom" placeholder="বিদ্যালয়ের পুরো নাম লিখুন">
+        </div>
+
+        <div class="field">
+          <label>বিদ্যালয়ের ধরন <span class="req">*</span></label>
+          <select id="school_type" onchange="onSchoolTypeChange()">
+            <option value="">— নির্বাচন করুন —</option>
+            <option value="primary">সরকারি প্রাথমিক বিদ্যালয়</option>
+            <option value="secondary">মাধ্যমিক বিদ্যালয়</option>
+            <option value="madrasa">মাদ্রাসা</option>
+          </select>
+          <div class="error-msg" id="err_school_type">বিদ্যালয়ের ধরন নির্বাচন করুন।</div>
+        </div>
+
+        <div class="field">
+          <label>EMIS কোড <span style="font-size:0.78rem; font-weight:400; color:var(--muted)">(ঐচ্ছিক)</span></label>
+          <input type="text" id="emis_code" placeholder="EMIS কোড (থাকলে)">
+        </div>
+
+        <div class="field">
+          <label>প্রধান শিক্ষকের নাম <span class="req">*</span></label>
+          <input type="text" id="head_name" placeholder="পুরো নাম লিখুন">
+          <div class="error-msg" id="err_head_name">প্রধান শিক্ষকের নাম দিন।</div>
+        </div>
+
+        <div class="field">
+          <label>প্রধান শিক্ষকের মোবাইল <span class="req">*</span>
+            <span class="hint">১১ সংখ্যার নম্বর (যেমন: 01XXXXXXXXX)</span>
+          </label>
+          <input type="tel" id="head_mobile" placeholder="01XXXXXXXXX" maxlength="11">
+          <div class="error-msg" id="err_head_mobile">সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।</div>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-back" onclick="prevStep(2)">← পূর্ববর্তী</button>
+        <button class="btn-next" onclick="nextStep(2)">পরবর্তী →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 3: Student Info -->
+    <div class="section" id="sec3">
+      <div class="section-header">
+        <div class="icon">🎒</div>
+        <div>
+          <h2>শিশু তথ্য</h2>
+          <p>দুর্বল শিক্ষার্থীর সংখ্যা ও তালিকা</p>
+        </div>
+      </div>
+      <div class="card">
+
+        <!-- Primary class 5 -->
+        <div id="cls5_section">
+          <div class="subsection-title">৫ম শ্রেণির তথ্য — প্রাথমিক বিদ্যালয়ের জন্য</div>
+          <div class="field">
+            <label>৫ম শ্রেণি — মোট শিক্ষার্থী <span class="req">*</span></label>
+            <input type="number" id="c5_total" min="0" placeholder="0" oninput="calcGirl5()">
+            <div class="error-msg" id="err_c5_total">মোট শিক্ষার্থী সংখ্যা দিন।</div>
+          </div>
+          <div class="field">
+            <label>৫ম শ্রেণি — দুর্বল (মোট) <span class="req">*</span></label>
+            <input type="number" id="c5_weak" min="0" placeholder="0" oninput="calcGirl5()">
+            <div class="error-msg" id="err_c5_weak">দুর্বল মোট সংখ্যা দিন।</div>
+          </div>
+          <div class="field">
+            <label>৫ম শ্রেণি — দুর্বল ছেলে <span class="req">*</span></label>
+            <input type="number" id="c5_boy" min="0" placeholder="0" oninput="calcGirl5()">
+            <div class="error-msg" id="err_c5_boy">ছেলের সংখ্যা দিন।</div>
+          </div>
+          <div class="field">
+            <label>৫ম শ্রেণি — দুর্বল মেয়ে</label>
+            <div class="auto-calc" id="c5_girl_display">দুর্বল মোট — ছেলে = মেয়ে (স্বয়ংক্রিয়)</div>
+          </div>
+          <hr class="divider">
+        </div>
+
+        <!-- Secondary/Madrasa class 6 -->
+        <div id="cls6_section" style="display:none">
+          <div class="subsection-title">৬ষ্ঠ শ্রেণির তথ্য — মাধ্যমিক/মাদ্রাসার জন্য</div>
+          <div class="field">
+            <label>৬ষ্ঠ শ্রেণি — মোট শিক্ষার্থী <span class="req">*</span></label>
+            <input type="number" id="c6_total" min="0" placeholder="0" oninput="calcGirl6()">
+            <div class="error-msg" id="err_c6_total">মোট শিক্ষার্থী সংখ্যা দিন।</div>
+          </div>
+          <div class="field">
+            <label>৬ষ্ঠ শ্রেণি — দুর্বল (মোট) <span class="req">*</span></label>
+            <input type="number" id="c6_weak" min="0" placeholder="0" oninput="calcGirl6()">
+            <div class="error-msg" id="err_c6_weak">দুর্বল মোট সংখ্যা দিন।</div>
+          </div>
+          <div class="field">
+            <label>৬ষ্ঠ শ্রেণি — দুর্বল ছেলে <span class="req">*</span></label>
+            <input type="number" id="c6_boy" min="0" placeholder="0" oninput="calcGirl6()">
+            <div class="error-msg" id="err_c6_boy">ছেলের সংখ্যা দিন।</div>
+          </div>
+          <div class="field">
+            <label>৬ষ্ঠ শ্রেণি — দুর্বল মেয়ে</label>
+            <div class="auto-calc" id="c6_girl_display">দুর্বল মোট — ছেলে = মেয়ে (স্বয়ংক্রিয়)</div>
+          </div>
+          <hr class="divider">
+        </div>
+
+        <!-- Student Repeat -->
+        <div class="subsection-title">নির্বাচিত দুর্বল শিক্ষার্থীর তালিকা</div>
+        <div class="student-repeat" id="studentList"></div>
+        <button class="btn-add" onclick="addStudent()">+ শিক্ষার্থী যোগ করুন</button>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-back" onclick="prevStep(3)">← পূর্ববর্তী</button>
+        <button class="btn-next" onclick="nextStep(3)">পরবর্তী →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 4: TA1 Literacy -->
+    <div class="section" id="sec4">
+      <div class="section-header">
+        <div class="icon">📖</div>
+        <div>
+          <h2>সাক্ষরতা TA — Literacy</h2>
+          <p>সাক্ষরতা TA-এর সকল তথ্য সঠিকভাবে পূরণ করুন</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="field">
+          <label>নাম <span class="req">*</span></label>
+          <input type="text" id="ta1_name" placeholder="পুরো নাম">
+          <div class="error-msg" id="err_ta1_name">নাম দিন।</div>
+        </div>
+        <div class="field">
+          <label>পদবি <span class="req">*</span></label>
+          <select id="ta1_post">
+            <option value="">— নির্বাচন করুন —</option>
+            <option value="সহকারী শিক্ষক">সহকারী শিক্ষক</option>
+            <option value="সিনিয়র শিক্ষক">সিনিয়র শিক্ষক</option>
+            <option value="প্রভাষক">প্রভাষক</option>
+            <option value="সহ-প্রধান শিক্ষক">সহ-প্রধান শিক্ষক</option>
+          </select>
+          <div class="error-msg" id="err_ta1_post">পদবি নির্বাচন করুন।</div>
+        </div>
+        <div class="field">
+          <label>পিতার নাম</label>
+          <input type="text" id="ta1_father" placeholder="পিতার নাম">
+        </div>
+        <div class="field">
+          <label>মাতার নাম</label>
+          <input type="text" id="ta1_mother" placeholder="মাতার নাম">
+        </div>
+        <div class="field">
+          <label>শিক্ষাগত যোগ্যতা</label>
+          <select id="ta1_edu">
+            <option value="">— নির্বাচন করুন —</option>
+            <option value="এইচএসসি">এইচএসসি</option>
+            <option value="ডিগ্রি / BA / BSS">ডিগ্রি / BA / BSS</option>
+            <option value="অনার্স">অনার্স</option>
+            <option value="মাস্টার্স">মাস্টার্স</option>
+            <option value="বিএড">বিএড</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>জন্ম তারিখ
+            <span class="hint">দিন/মাস/বছর ফরম্যাটে</span>
+          </label>
+          <input type="date" id="ta1_dob" onchange="calcAge('ta1')">
+        </div>
+        <div class="field" id="ta1_age_wrap" style="display:none">
+          <label>বয়স</label>
+          <div class="auto-calc" id="ta1_age_display">জন্ম তারিখ থেকে স্বয়ংক্রিয়</div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="field">
+          <label>পরিচয়পত্রের ধরন <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="ta1_id_type" value="nid" onchange="onIdType('ta1', 'nid')"> NID (জাতীয় পরিচয়পত্র)
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="ta1_id_type" value="birth_reg" onchange="onIdType('ta1', 'birth_reg')"> জন্ম নিবন্ধন
+            </label>
+          </div>
+          <div class="error-msg" id="err_ta1_id_type">পরিচয়পত্রের ধরন নির্বাচন করুন।</div>
+        </div>
+
+        <div class="field" id="ta1_nid_wrap" style="display:none">
+          <label>NID নম্বর <span class="req">*</span>
+            <span class="hint">সর্বনিম্ন ১০ সংখ্যা</span>
+          </label>
+          <input type="text" id="ta1_nid" placeholder="NID নম্বর" inputmode="numeric" maxlength="17">
+          <div class="error-msg" id="err_ta1_nid">সর্বনিম্ন ১০ সংখ্যার NID দিন।</div>
+        </div>
+
+        <div class="field" id="ta1_breg_wrap" style="display:none">
+          <label>জন্ম নিবন্ধন নম্বর <span class="req">*</span></label>
+          <input type="text" id="ta1_birth_reg" placeholder="জন্ম নিবন্ধন নম্বর" inputmode="numeric">
+          <div class="error-msg" id="err_ta1_birth_reg">জন্ম নিবন্ধন নম্বর দিন।</div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="field">
+          <label>মোবাইল নম্বর <span class="req">*</span>
+            <span class="hint">১১ সংখ্যার নম্বর</span>
+          </label>
+          <input type="tel" id="ta1_mobile" placeholder="01XXXXXXXXX" maxlength="11" oninput="checkBkash('ta1')">
+          <div class="error-msg" id="err_ta1_mobile">সঠিক ১১ সংখ্যার নম্বর দিন।</div>
+        </div>
+
+        <div class="field">
+          <label>বিকাশ নম্বর (নিজের)
+            <span class="hint">মোবাইল নম্বরটিই বিকাশ হলে একই দিন। শুধু বিকাশ গ্রহণযোগ্য।</span>
+          </label>
+          <input type="tel" id="ta1_bkash" placeholder="01XXXXXXXXX" maxlength="11" oninput="checkBkash('ta1')">
+        </div>
+
+        <div class="field">
+          <label>বিকাশ কার নামে? <span class="req">*</span></label>
+          <select id="ta1_bk_owner" onchange="onBkOwner('ta1')">
+            <option value="">— নির্বাচন করুন —</option>
+            <option value="nijor">নিজের নামে</option>
+            <option value="shami">স্বামীর নামে</option>
+            <option value="pita">পিতার নামে</option>
+            <option value="mata">মাতার নামে</option>
+            <option value="onyo">অন্যের নামে</option>
+          </select>
+          <div class="error-msg" id="err_ta1_bk_owner">বিকাশ কার নামে তা নির্বাচন করুন।</div>
+        </div>
+
+        <div id="ta1_bk_other_wrap" style="display:none">
+          <div class="field">
+            <label>বিকাশ মালিকের নাম <span class="req">*</span></label>
+            <input type="text" id="ta1_bk_other_name" placeholder="বিকাশ মালিকের পুরো নাম">
+            <div class="error-msg" id="err_ta1_bk_other_name">বিকাশ মালিকের নাম দিন।</div>
+          </div>
+          <div class="field">
+            <label>বিকাশ মালিকের নম্বর <span class="req">*</span>
+              <span class="hint">১১ সংখ্যা</span>
+            </label>
+            <input type="tel" id="ta1_bk_other_no" placeholder="01XXXXXXXXX" maxlength="11">
+            <div class="error-msg" id="err_ta1_bk_other_no">সঠিক ১১ সংখ্যার নম্বর দিন।</div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-back" onclick="prevStep(4)">← পূর্ববর্তী</button>
+        <button class="btn-next" onclick="nextStep(4)">পরবর্তী →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 5: TA2 Numeracy -->
+    <div class="section" id="sec5">
+      <div class="section-header">
+        <div class="icon">🔢</div>
+        <div>
+          <h2>গণিত TA — Numeracy</h2>
+          <p>গণিত TA-এর সকল তথ্য সঠিকভাবে পূরণ করুন</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="field">
+          <label>নাম <span class="req">*</span></label>
+          <input type="text" id="ta2_name" placeholder="পুরো নাম">
+          <div class="error-msg" id="err_ta2_name">নাম দিন।</div>
+        </div>
+        <div class="field">
+          <label>পদবি <span class="req">*</span></label>
+          <select id="ta2_post">
+            <option value="">— নির্বাচন করুন —</option>
+            <option value="সহকারী শিক্ষক">সহকারী শিক্ষক</option>
+            <option value="সিনিয়র শিক্ষক">সিনিয়র শিক্ষক</option>
+            <option value="প্রভাষক">প্রভাষক</option>
+            <option value="সহ-প্রধান শিক্ষক">সহ-প্রধান শিক্ষক</option>
+          </select>
+          <div class="error-msg" id="err_ta2_post">পদবি নির্বাচন করুন।</div>
+        </div>
+        <div class="field">
+          <label>পিতার নাম</label>
+          <input type="text" id="ta2_father" placeholder="পিতার নাম">
+        </div>
+        <div class="field">
+          <label>মাতার নাম</label>
+          <input type="text" id="ta2_mother" placeholder="মাতার নাম">
+        </div>
+        <div class="field">
+          <label>শিক্ষাগত যোগ্যতা</label>
+          <select id="ta2_edu">
+            <option value="">— নির্বাচন করুন —</option>
+            <option value="এইচএসসি">এইচএসসি</option>
+            <option value="ডিগ্রি / BA / BSS">ডিগ্রি / BA / BSS</option>
+            <option value="অনার্স">অনার্স</option>
+            <option value="মাস্টার্স">মাস্টার্স</option>
+            <option value="বিএড">বিএড</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>জন্ম তারিখ
+            <span class="hint">দিন/মাস/বছর ফরম্যাটে</span>
+          </label>
+          <input type="date" id="ta2_dob" onchange="calcAge('ta2')">
+        </div>
+        <div class="field" id="ta2_age_wrap" style="display:none">
+          <label>বয়স</label>
+          <div class="auto-calc" id="ta2_age_display">জন্ম তারিখ থেকে স্বয়ংক্রিয়</div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="field">
+          <label>পরিচয়পত্রের ধরন <span class="req">*</span></label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="ta2_id_type" value="nid" onchange="onIdType('ta2', 'nid')"> NID (জাতীয় পরিচয়পত্র)
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="ta2_id_type" value="birth_reg" onchange="onIdType('ta2', 'birth_reg')"> জন্ম নিবন্ধন
+            </label>
+          </div>
+          <div class="error-msg" id="err_ta2_id_type">পরিচয়পত্রের ধরন নির্বাচন করুন।</div>
+        </div>
+
+        <div class="field" id="ta2_nid_wrap" style="display:none">
+          <label>NID নম্বর <span class="req">*</span>
+            <span class="hint">সর্বনিম্ন ১০ সংখ্যা</span>
+          </label>
+          <input type="text" id="ta2_nid" placeholder="NID নম্বর" inputmode="numeric" maxlength="17">
+          <div class="error-msg" id="err_ta2_nid">সর্বনিম্ন ১০ সংখ্যার NID দিন।</div>
+        </div>
+
+        <div class="field" id="ta2_breg_wrap" style="display:none">
+          <label>জন্ম নিবন্ধন নম্বর <span class="req">*</span></label>
+          <input type="text" id="ta2_birth_reg" placeholder="জন্ম নিবন্ধন নম্বর" inputmode="numeric">
+          <div class="error-msg" id="err_ta2_birth_reg">জন্ম নিবন্ধন নম্বর দিন।</div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="field">
+          <label>মোবাইল নম্বর <span class="req">*</span>
+            <span class="hint">১১ সংখ্যার নম্বর</span>
+          </label>
+          <input type="tel" id="ta2_mobile" placeholder="01XXXXXXXXX" maxlength="11" oninput="checkBkash('ta2')">
+          <div class="error-msg" id="err_ta2_mobile">সঠিক ১১ সংখ্যার নম্বর দিন।</div>
+        </div>
+
+        <div class="field">
+          <label>বিকাশ নম্বর (নিজের)
+            <span class="hint">মোবাইল নম্বরটিই বিকাশ হলে একই দিন। শুধু বিকাশ গ্রহণযোগ্য।</span>
+          </label>
+          <input type="tel" id="ta2_bkash" placeholder="01XXXXXXXXX" maxlength="11" oninput="checkBkash('ta2')">
+        </div>
+
+        <div class="field">
+          <label>বিকাশ কার নামে? <span class="req">*</span></label>
+          <select id="ta2_bk_owner" onchange="onBkOwner('ta2')">
+            <option value="">— নির্বাচন করুন —</option>
+            <option value="nijor">নিজের নামে</option>
+            <option value="shami">স্বামীর নামে</option>
+            <option value="pita">পিতার নামে</option>
+            <option value="mata">মাতার নামে</option>
+            <option value="onyo">অন্যের নামে</option>
+          </select>
+          <div class="error-msg" id="err_ta2_bk_owner">বিকাশ কার নামে তা নির্বাচন করুন।</div>
+        </div>
+
+        <div id="ta2_bk_other_wrap" style="display:none">
+          <div class="field">
+            <label>বিকাশ মালিকের নাম <span class="req">*</span></label>
+            <input type="text" id="ta2_bk_other_name" placeholder="বিকাশ মালিকের পুরো নাম">
+            <div class="error-msg" id="err_ta2_bk_other_name">বিকাশ মালিকের নাম দিন।</div>
+          </div>
+          <div class="field">
+            <label>বিকাশ মালিকের নম্বর <span class="req">*</span>
+              <span class="hint">১১ সংখ্যা</span>
+            </label>
+            <input type="tel" id="ta2_bk_other_no" placeholder="01XXXXXXXXX" maxlength="11">
+            <div class="error-msg" id="err_ta2_bk_other_no">সঠিক ১১ সংখ্যার নম্বর দিন।</div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-back" onclick="prevStep(5)">← পূর্ববর্তী</button>
+        <button class="btn-next" onclick="nextStep(5)">পরবর্তী →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 6: Review -->
+    <div class="section" id="sec6">
+      <div class="section-header">
+        <div class="icon">✅</div>
+        <div>
+          <h2>রিভিউ ও জমা দিন</h2>
+          <p>তথ্য যাচাই করে সাবমিট করুন</p>
+        </div>
+      </div>
+      <div class="card" id="reviewCard">
+        <!-- Dynamically filled -->
+      </div>
+      <div class="nav-buttons">
+        <button class="btn-back" onclick="prevStep(6)">← সম্পাদনা</button>
+        <button class="btn-submit" onclick="submitForm()">✔ জমা দিন</button>
+      </div>
+    </div>
+
+  </div><!-- /form-wrapper -->
+
+  <!-- Success Screen -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">✓</div>
+    <h2>সফলভাবে জমা হয়েছে!</h2>
+    <p>TA তথ্য সফলভাবে সংরক্ষিত হয়েছে।<br>AVAS | Remedial Support Pilot 2026 | ভোলা সদর উপজেলা</p>
+    <button class="btn-new" onclick="resetForm()">নতুন এন্ট্রি করুন</button>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+let currentStep = 1;
+const totalSteps = 6;
+
+// Set today's date
+document.addEventListener('DOMContentLoaded', () => {
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('entry_date').value = today;
+  addStudent();
+  updateProgress();
+});
+
+function updateProgress() {
+  const pct = ((currentStep - 1) / (totalSteps - 1)) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+  for (let i = 1; i <= totalSteps; i++) {
+    const dot = document.getElementById('dot' + i);
+    dot.classList.remove('active', 'done');
+    if (i === currentStep) dot.classList.add('active');
+    else if (i < currentStep) dot.classList.add('done');
+  }
+}
+
+function showSection(n) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('sec' + n).classList.add('active');
+  currentStep = n;
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Validation
+function validateStep(step) {
+  let ok = true;
+
+  const req = (id, errId, condition) => {
+    const el = document.getElementById(id);
+    const err = document.getElementById(errId);
+    if (!el || !err) return;
+    const fail = condition ? !condition() : !el.value.trim();
+    el.classList.toggle('error', fail);
+    err.classList.toggle('show', fail);
+    if (fail) ok = false;
+  };
+
+  const isMobile = v => /^01[0-9]{9}$/.test(v);
+
+  if (step === 1) {
+    req('ff_name', 'err_ff_name');
+    req('entry_date', 'err_entry_date');
+  }
+
+  if (step === 2) {
+    req('school_name', 'err_school_name');
+    req('school_type', 'err_school_type');
+    req('head_name', 'err_head_name');
+    req('head_mobile', 'err_head_mobile', () => isMobile(document.getElementById('head_mobile').value));
+  }
+
+  if (step === 3) {
+    const type = document.getElementById('school_type').value;
+    if (type === 'primary') {
+      req('c5_total', 'err_c5_total');
+      req('c5_weak', 'err_c5_weak');
+      req('c5_boy', 'err_c5_boy');
+    } else {
+      req('c6_total', 'err_c6_total');
+      req('c6_weak', 'err_c6_weak');
+      req('c6_boy', 'err_c6_boy');
+    }
+  }
+
+  if (step === 4) {
+    req('ta1_name', 'err_ta1_name');
+    req('ta1_post', 'err_ta1_post');
+    req('ta1_mobile', 'err_ta1_mobile', () => isMobile(document.getElementById('ta1_mobile').value));
+    req('ta1_bk_owner', 'err_ta1_bk_owner');
+    const idType = document.querySelector('input[name="ta1_id_type"]:checked');
+    const idErr = document.getElementById('err_ta1_id_type');
+    if (!idType) { idErr.classList.add('show'); ok = false; } else { idErr.classList.remove('show'); }
+    if (idType && idType.value === 'nid') {
+      req('ta1_nid', 'err_ta1_nid', () => /[0-9]{10,}/.test(document.getElementById('ta1_nid').value));
+    }
+    if (idType && idType.value === 'birth_reg') {
+      req('ta1_birth_reg', 'err_ta1_birth_reg');
+    }
+    const owner = document.getElementById('ta1_bk_owner').value;
+    if (owner && owner !== 'nijor') {
+      req('ta1_bk_other_name', 'err_ta1_bk_other_name');
+      req('ta1_bk_other_no', 'err_ta1_bk_other_no', () => isMobile(document.getElementById('ta1_bk_other_no').value));
+    }
+  }
+
+  if (step === 5) {
+    req('ta2_name', 'err_ta2_name');
+    req('ta2_post', 'err_ta2_post');
+    req('ta2_mobile', 'err_ta2_mobile', () => isMobile(document.getElementById('ta2_mobile').value));
+    req('ta2_bk_owner', 'err_ta2_bk_owner');
+    const idType = document.querySelector('input[name="ta2_id_type"]:checked');
+    const idErr = document.getElementById('err_ta2_id_type');
+    if (!idType) { idErr.classList.add('show'); ok = false; } else { idErr.classList.remove('show'); }
+    if (idType && idType.value === 'nid') {
+      req('ta2_nid', 'err_ta2_nid', () => /[0-9]{10,}/.test(document.getElementById('ta2_nid').value));
+    }
+    if (idType && idType.value === 'birth_reg') {
+      req('ta2_birth_reg', 'err_ta2_birth_reg');
+    }
+    const owner = document.getElementById('ta2_bk_owner').value;
+    if (owner && owner !== 'nijor') {
+      req('ta2_bk_other_name', 'err_ta2_bk_other_name');
+      req('ta2_bk_other_no', 'err_ta2_bk_other_no', () => isMobile(document.getElementById('ta2_bk_other_no').value));
+    }
+  }
+
+  return ok;
+}
+
+function nextStep(step) {
+  if (!validateStep(step)) return;
+  if (step === 5) buildReview();
+  showSection(step + 1);
+}
+
+function prevStep(step) {
+  showSection(step - 1);
+}
+
+// FF → Union mapping (simplified, can be extended)
+document.getElementById('ff_name').addEventListener('change', function() {
+  const unionMap = {
+    'আমিরন': 'রাজাপুর', 'আরিফুল ইসলাম': 'পূর্ব ইলিশা', 'নাসিমা বেগম': 'পশ্চিম ইলিশা',
+    'ফাতেমা': 'ধনিয়া', 'মঞ্জু রানী': 'শিবপুর', 'মারজান': 'ভেদুরিয়া',
+    'মারজান আক্তার': 'ভেলুমিয়া', 'মাহফুজ': 'রাজাপুর', 'মিনজু বেগম': 'পূর্ব ইলিশা',
+    'মেহেরুন': 'পশ্চিম ইলিশা', 'মো. আবু কালাম': 'ধনিয়া', 'মো. মিরাজ হোসেন': 'শিবপুর',
+    'রাবেয়া বেগম': 'ভেদুরিয়া', 'রিমা আক্তার': 'ভেলুমিয়া', 'রিয়া': 'রাজাপুর',
+    'শিরিনা আক্তার': 'পূর্ব ইলিশা', 'সাহানা আক্তার হিমু': 'পশ্চিম ইলিশা', 'হাজেরা বেগম': 'ধনিয়া'
+  };
+  document.getElementById('ff_union').value = unionMap[this.value] || '';
+});
+
+function onSchoolChange() {
+  const sel = document.getElementById('school_name');
+  const opt = sel.options[sel.selectedIndex];
+  const type = opt ? opt.getAttribute('data-type') : '';
+  const customWrap = document.getElementById('school_custom_wrap');
+  customWrap.style.display = sel.value === 'অন্যান্য' ? 'block' : 'none';
+  if (type) {
+    document.getElementById('school_type').value = type;
+    onSchoolTypeChange();
+  }
+}
+
+function onSchoolTypeChange() {
+  const type = document.getElementById('school_type').value;
+  document.getElementById('cls5_section').style.display = type === 'primary' ? 'block' : 'none';
+  document.getElementById('cls6_section').style.display = type !== 'primary' && type ? 'block' : 'none';
+}
+
+function calcGirl5() {
+  const weak = parseInt(document.getElementById('c5_weak').value) || 0;
+  const boy = parseInt(document.getElementById('c5_boy').value) || 0;
+  const girl = weak - boy;
+  document.getElementById('c5_girl_display').textContent = girl >= 0 ? `দুর্বল মেয়ে: ${girl} জন` : '⚠️ ছেলের সংখ্যা মোটের চেয়ে বেশি হতে পারে না';
+}
+
+function calcGirl6() {
+  const weak = parseInt(document.getElementById('c6_weak').value) || 0;
+  const boy = parseInt(document.getElementById('c6_boy').value) || 0;
+  const girl = weak - boy;
+  document.getElementById('c6_girl_display').textContent = girl >= 0 ? `দুর্বল মেয়ে: ${girl} জন` : '⚠️ ছেলের সংখ্যা মোটের চেয়ে বেশি হতে পারে না';
+}
+
+// Student repeat
+let studentCount = 0;
+function addStudent() {
+  studentCount++;
+  const n = studentCount;
+  const div = document.createElement('div');
+  div.className = 'student-entry';
+  div.id = 'stu_' + n;
+  div.innerHTML = `
+    <div class="student-entry-header">
+      <span>শিক্ষার্থী #${n}</span>
+      <button class="btn-remove" onclick="removeStudent(${n})">বাদ দিন</button>
+    </div>
+    <div class="field">
+      <label>শিক্ষার্থীর নাম <span class="req">*</span></label>
+      <input type="text" id="stu_name_${n}" placeholder="পুরো নাম">
+    </div>
+    <div class="field">
+      <label>লিঙ্গ <span class="req">*</span></label>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="stu_gender_${n}" value="ছেলে"> ছেলে</label>
+        <label class="radio-option"><input type="radio" name="stu_gender_${n}" value="মেয়ে"> মেয়ে</label>
+      </div>
+    </div>
+  `;
+  document.getElementById('studentList').appendChild(div);
+}
+
+function removeStudent(n) {
+  const el = document.getElementById('stu_' + n);
+  if (el) el.remove();
+}
+
+// Age calculation
+function calcAge(prefix) {
+  const dob = document.getElementById(prefix + '_dob').value;
+  if (!dob) return;
+  const birth = new Date(dob);
+  const today = new Date();
+  let age = today.getFullYear() - birth.getFullYear();
+  const m = today.getMonth() - birth.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) age--;
+  const wrap = document.getElementById(prefix + '_age_wrap');
+  const disp = document.getElementById(prefix + '_age_display');
+  wrap.style.display = 'block';
+  disp.textContent = `বয়স: ${age} বছর`;
+}
+
+function onIdType(prefix, type) {
+  document.getElementById(prefix + '_nid_wrap').style.display = type === 'nid' ? 'block' : 'none';
+  document.getElementById(prefix + '_breg_wrap').style.display = type === 'birth_reg' ? 'block' : 'none';
+}
+
+function checkBkash(prefix) {
+  const mob = document.getElementById(prefix + '_mobile').value;
+  const bk = document.getElementById(prefix + '_bkash').value;
+  if (mob && bk && mob === bk) {
+    const ownerSel = document.getElementById(prefix + '_bk_owner');
+    ownerSel.value = 'nijor';
+    onBkOwner(prefix);
+  }
+}
+
+function onBkOwner(prefix) {
+  const val = document.getElementById(prefix + '_bk_owner').value;
+  const wrap = document.getElementById(prefix + '_bk_other_wrap');
+  wrap.style.display = (val && val !== 'nijor') ? 'block' : 'none';
+}
+
+// Build Review
+function buildReview() {
+  const g = (id) => {
+    const el = document.getElementById(id);
+    return el ? (el.value || '—') : '—';
+  };
+  const schoolType = g('school_type');
+  const schoolTypeLabel = { primary: 'সরকারি প্রাথমিক বিদ্যালয়', secondary: 'মাধ্যমিক বিদ্যালয়', madrasa: 'মাদ্রাসা' }[schoolType] || schoolType;
+
+  const ta1IdType = document.querySelector('input[name="ta1_id_type"]:checked');
+  const ta2IdType = document.querySelector('input[name="ta2_id_type"]:checked');
+  const ta1IdLabel = ta1IdType ? (ta1IdType.value === 'nid' ? 'NID' : 'জন্ম নিবন্ধন') : '—';
+  const ta2IdLabel = ta2IdType ? (ta2IdType.value === 'nid' ? 'NID' : 'জন্ম নিবন্ধন') : '—';
+  const ta1IdNo = ta1IdType ? (ta1IdType.value === 'nid' ? g('ta1_nid') : g('ta1_birth_reg')) : '—';
+  const ta2IdNo = ta2IdType ? (ta2IdType.value === 'nid' ? g('ta2_nid') : g('ta2_birth_reg')) : '—';
+
+  const bkOwnerMap = { nijor: 'নিজের নামে', shami: 'স্বামীর নামে', pita: 'পিতার নামে', mata: 'মাতার নামে', onyo: 'অন্যের নামে' };
+
+  // Students
+  let studentRows = '';
+  document.querySelectorAll('.student-entry').forEach((el, i) => {
+    const idMatch = el.id.match(/stu_(\d+)/);
+    if (idMatch) {
+      const n = idMatch[1];
+      const name = document.getElementById('stu_name_' + n)?.value || '—';
+      const gender = document.querySelector(`input[name="stu_gender_${n}"]:checked`)?.value || '—';
+      studentRows += `<div class="review-row"><span class="review-label">${i + 1}. শিক্ষার্থী</span><span class="review-value">${name} (${gender})</span></div>`;
+    }
+  });
+
+  const html = `
+    <div class="review-group">
+      <div class="review-group-title">FF তথ্য</div>
+      <div class="review-row"><span class="review-label">FF-এর নাম</span><span class="review-value">${g('ff_name')}</span></div>
+      <div class="review-row"><span class="review-label">ইউনিয়ন</span><span class="review-value">${g('ff_union')}</span></div>
+      <div class="review-row"><span class="review-label">তারিখ</span><span class="review-value">${g('entry_date')}</span></div>
+    </div>
+    <div class="review-group">
+      <div class="review-group-title">বিদ্যালয়</div>
+      <div class="review-row"><span class="review-label">নাম</span><span class="review-value">${g('school_name')}</span></div>
+      <div class="review-row"><span class="review-label">ধরন</span><span class="review-value">${schoolTypeLabel}</span></div>
+      <div class="review-row"><span class="review-label">EMIS কোড</span><span class="review-value">${g('emis_code')}</span></div>
+      <div class="review-row"><span class="review-label">প্রধান শিক্ষক</span><span class="review-value">${g('head_name')}</span></div>
+      <div class="review-row"><span class="review-label">মোবাইল</span><span class="review-value">${g('head_mobile')}</span></div>
+    </div>
+    <div class="review-group">
+      <div class="review-group-title">শিক্ষার্থী</div>
+      ${schoolType === 'primary'
+        ? `<div class="review-row"><span class="review-label">৫ম শ্রেণি মোট</span><span class="review-value">${g('c5_total')}</span></div>
+           <div class="review-row"><span class="review-label">দুর্বল মোট</span><span class="review-value">${g('c5_weak')}</span></div>
+           <div class="review-row"><span class="review-label">দুর্বল ছেলে</span><span class="review-value">${g('c5_boy')}</span></div>`
+        : `<div class="review-row"><span class="review-label">৬ষ্ঠ শ্রেণি মোট</span><span class="review-value">${g('c6_total')}</span></div>
+           <div class="review-row"><span class="review-label">দুর্বল মোট</span><span class="review-value">${g('c6_weak')}</span></div>
+           <div class="review-row"><span class="review-label">দুর্বল ছেলে</span><span class="review-value">${g('c6_boy')}</span></div>`}
+      ${studentRows}
+    </div>
+    <div class="review-group">
+      <div class="review-group-title">সাক্ষরতা TA</div>
+      <div class="review-row"><span class="review-label">নাম</span><span class="review-value">${g('ta1_name')}</span></div>
+      <div class="review-row"><span class="review-label">পদবি</span><span class="review-value">${g('ta1_post')}</span></div>
+      <div class="review-row"><span class="review-label">শিক্ষাগত যোগ্যতা</span><span class="review-value">${g('ta1_edu')}</span></div>
+      <div class="review-row"><span class="review-label">জন্ম তারিখ</span><span class="review-value">${g('ta1_dob')}</span></div>
+      <div class="review-row"><span class="review-label">পরিচয়পত্র</span><span class="review-value">${ta1IdLabel}: ${ta1IdNo}</span></div>
+      <div class="review-row"><span class="review-label">মোবাইল</span><span class="review-value">${g('ta1_mobile')}</span></div>
+      <div class="review-row"><span class="review-label">বিকাশ</span><span class="review-value">${g('ta1_bkash')}</span></div>
+      <div class="review-row"><span class="review-label">বিকাশ কার নামে</span><span class="review-value">${bkOwnerMap[g('ta1_bk_owner')] || g('ta1_bk_owner')}</span></div>
+    </div>
+    <div class="review-group">
+      <div class="review-group-title">গণিত TA</div>
+      <div class="review-row"><span class="review-label">নাম</span><span class="review-value">${g('ta2_name')}</span></div>
+      <div class="review-row"><span class="review-label">পদবি</span><span class="review-value">${g('ta2_post')}</span></div>
+      <div class="review-row"><span class="review-label">শিক্ষাগত যোগ্যতা</span><span class="review-value">${g('ta2_edu')}</span></div>
+      <div class="review-row"><span class="review-label">জন্ম তারিখ</span><span class="review-value">${g('ta2_dob')}</span></div>
+      <div class="review-row"><span class="review-label">পরিচয়পত্র</span><span class="review-value">${ta2IdLabel}: ${ta2IdNo}</span></div>
+      <div class="review-row"><span class="review-label">মোবাইল</span><span class="review-value">${g('ta2_mobile')}</span></div>
+      <div class="review-row"><span class="review-label">বিকাশ</span><span class="review-value">${g('ta2_bkash')}</span></div>
+      <div class="review-row"><span class="review-label">বিকাশ কার নামে</span><span class="review-value">${bkOwnerMap[g('ta2_bk_owner')] || g('ta2_bk_owner')}</span></div>
+    </div>
+  `;
+  document.getElementById('reviewCard').innerHTML = html;
+}
+
+// Submit to Netlify
+async function submitForm() {
+  const g = (id) => { const el = document.getElementById(id); return el ? el.value : ''; };
+
+  // Collect students
+  const students = [];
+  document.querySelectorAll('.student-entry').forEach(el => {
+    const idMatch = el.id.match(/stu_(\d+)/);
+    if (idMatch) {
+      const n = idMatch[1];
+      const name = document.getElementById('stu_name_' + n)?.value || '';
+      const gender = document.querySelector(`input[name="stu_gender_${n}"]:checked`)?.value || '';
+      if (name) students.push(`${name} (${gender})`);
+    }
+  });
+
+  const ta1IdType = document.querySelector('input[name="ta1_id_type"]:checked');
+  const ta2IdType = document.querySelector('input[name="ta2_id_type"]:checked');
+
+  const formData = new FormData();
+  formData.append('form-name', 'ta-remedial');
+  formData.append('ff_name', g('ff_name'));
+  formData.append('ff_union', g('ff_union'));
+  formData.append('entry_date', g('entry_date'));
+  formData.append('school_name', g('school_name'));
+  formData.append('school_type', g('school_type'));
+  formData.append('emis_code', g('emis_code'));
+  formData.append('head_name', g('head_name'));
+  formData.append('head_mobile', g('head_mobile'));
+  formData.append('student_count', students.length);
+  formData.append('student_list', students.join('; '));
+  formData.append('ta1_name', g('ta1_name'));
+  formData.append('ta1_post', g('ta1_post'));
+  formData.append('ta1_edu', g('ta1_edu'));
+  formData.append('ta1_dob', g('ta1_dob'));
+  formData.append('ta1_id_type', ta1IdType ? ta1IdType.value : '');
+  formData.append('ta1_id_no', ta1IdType ? (ta1IdType.value === 'nid' ? g('ta1_nid') : g('ta1_birth_reg')) : '');
+  formData.append('ta1_mobile', g('ta1_mobile'));
+  formData.append('ta1_bkash', g('ta1_bkash'));
+  formData.append('ta1_bk_owner', g('ta1_bk_owner'));
+  formData.append('ta2_name', g('ta2_name'));
+  formData.append('ta2_post', g('ta2_post'));
+  formData.append('ta2_edu', g('ta2_edu'));
+  formData.append('ta2_dob', g('ta2_dob'));
+  formData.append('ta2_id_type', ta2IdType ? ta2IdType.value : '');
+  formData.append('ta2_id_no', ta2IdType ? (ta2IdType.value === 'nid' ? g('ta2_nid') : g('ta2_birth_reg')) : '');
+  formData.append('ta2_mobile', g('ta2_mobile'));
+  formData.append('ta2_bkash', g('ta2_bkash'));
+  formData.append('ta2_bk_owner', g('ta2_bk_owner'));
+
+  try {
+    const res = await fetch('https://formspree.io/f/xeevgzeg', { method: 'POST', body: formData });
+    if (res.ok) {
+      document.getElementById('formWrapper').style.display = 'none';
+      document.getElementById('successScreen').classList.add('show');
+    } else {
+      alert('সমস্যা হয়েছে। আবার চেষ্টা করুন।');
+    }
+  } catch(e) {
+    alert('নেটওয়ার্ক সমস্যা। আবার চেষ্টা করুন।');
+  }
+}
+
+function resetForm() {
+  location.reload();
+}
+</script>
+</body>
+</html>
